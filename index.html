@@ -207,7 +207,7 @@ ul.log{margin:0;padding:0}
   <div class="brand">Ikas fabrika</div>
   <div class="tabs" role="tablist">
     <button role="tab" id="tab-info" aria-selected="true" aria-controls="view-info">Proiektua</button>
-    <button role="tab" id="tab-board" aria-selected="false" aria-controls="view-board">Eskaera-taula</button>
+    <button role="tab" id="tab-board" aria-selected="false" aria-controls="view-board">Lan-fluxua</button>
     <button role="tab" id="tab-stock" aria-selected="false" aria-controls="view-stock">Stock-a</button>
   </div>
   <a class="back" id="shopLink2" href="#">Salmenta-orria</a>
@@ -330,15 +330,21 @@ ul.log{margin:0;padding:0}
 </section>
 
 <section id="view-board" role="tabpanel" aria-labelledby="tab-board" hidden>
-  <div class="intro" style="padding-bottom:14px"><h1>Eskaera-taula</h1>
+  <div class="intro" style="padding-bottom:14px"><h1>Lan-fluxua</h1>
     <p>Eskaera bakoitzak bide bera egiten du, eskaera jasotzen denetik produktua entregatu arte. Taula honek erakusten du <b>non dagoen</b> eskaera bakoitza, <b>zein bilera dagoen hurrengo</b> eta <b>zenbat lan dauden eginda</b>.</p></div>
+  <div class="card" style="margin:6px 0 14px;display:grid;gap:8px">
+    <h3 style="margin:0">Plan estrategikoa</h3>
+    <p style="margin:0">Ikas fabrikak enpresa baten moduan funtzionatzen du: plan estrategiko bat dago, eta plana gauzatzea da lana. Ikasle bakoitza enpresako sekzio bateko kide da, eta denen artean plan komuna aurrera ateratzea dute helburu.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><span style="padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:700;background:var(--surface-2);border:1px solid var(--line)">Produktua: xaboi solidoa, lurrin gabe</span><span style="padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:700;background:var(--surface-2);border:1px solid var(--line)">Prozesua: erreaktorea automatizatu</span><span style="padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:700;background:var(--surface-2);border:1px solid var(--line)">Digitalizazioa: web-a, stock-a eta salmenta</span><span style="padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:700;background:var(--surface-2);border:1px solid var(--line)">Hazkundea: hurrengo ikasturteetarako hobekuntzak</span></div>
+    <p class="muted" style="margin:0;font-size:.92rem">Eskaera bakoitza plan horren ekintza bat da, eta behean ikusten da planetik entregara dagoen bidea.</p>
+  </div>
   <div class="how">
     <div class="how-c"><span class="how-n">1</span><div><b>Eskaera</b><p>Norbaitek xaboia eskatzen du. Txartel bakoitza eskaera bat da, eta zutabeak bere faseak dira, ezkerretik eskuinera.</p></div></div>
-    <div class="how-c"><span class="how-n">2</span><div><b>Bilerak</b><p>Fase batzuetan departamentu guztiak biltzen dira: hasieran, probetan eta bukaeran. Txartelak hurrengo bilera erakusten du.</p></div></div>
-    <div class="how-c"><span class="how-n">3</span><div><b>Lanak</b><p>Departamentu bakoitzak bere atazak ditu. Barrak lan guztien aurrerapena erakusten du; txartela irekitzean departamentuka ikusten da.</p></div></div>
+    <div class="how-c"><span class="how-n">2</span><div><b>Bilerak</b><p>Fase batzuetan sekzio guztiak biltzen dira: hasieran, probetan eta bukaeran. Txartelak hurrengo bilera erakusten du.</p></div></div>
+    <div class="how-c"><span class="how-n">3</span><div><b>Lanak</b><p>Sekzio bakoitzak bere atazak ditu. Barrak lan guztien aurrerapena erakusten du; txartela irekitzean lanak egoeraren arabera ikusten dira.</p></div></div>
   </div>
   <p class="how-t"><b>Nola erabili:</b> &lsaquo; &rsaquo; botoiekin eskaera hurrengo fasera pasatzen da. "Xehetasunak" botoiarekin bilerak, lanak (Datozenak · Martxan · Eginda) eta erabakiak ikusten dira.</p>
-  <p class="how-t muted"><b>Zergatik hau?</b> Ikasleek Ikas fabrikaren digitalizazioa egiten ikastea nahi dugu, eta taula honetan ikusten dena guztia egiten ikasiko dute: eskaerak jaso eta jarraitu, bilerak eta lanak antolatu, stock-a kontrolatu eta departamentuen arteko koordinazioa digitalizatu, adimen artifizialaren laguntzaz.</p>
+  <p class="how-t muted"><b>Zergatik hau?</b> Ikasleek Ikas fabrikaren digitalizazioa egiten ikastea nahi dugu, eta taula honetan ikusten dena guztia egiten ikasiko dute: eskaerak jaso eta jarraitu, bilerak eta lanak antolatu, stock-a kontrolatu eta sekzioen arteko koordinazioa digitalizatu, adimen artifizialaren laguntzaz.</p>
   <div class="toolbar">
     <input type="text" id="search" placeholder="Bilatu izena edo kodea" aria-label="Bilatu eskaerak">
     <button class="fchip" id="fLate" aria-pressed="false">Atzeratuta</button>
@@ -369,29 +375,29 @@ const CONFIG = {
 };
 const STAGES = [
   {id:'jaso',     name:'Eskaera jaso',        hint:'Eskaera iritsi da'},
-  {id:'bilera',   name:'Hasierako bilera',    hint:'Departamentu guztiak, bideragarritasuna'},
-  {id:'plan',     name:'Planifikazioa',       hint:'Gantt-a, ardurak, epeak, baliabideak'},
-  {id:'prest',    name:'Prestaketa',          hint:'Departamentuen lana'},
+  {id:'bilera',   name:'Hasierako bilera',    hint:'Sekzio guztiak, bideragarritasuna'},
+  {id:'plan',     name:'Planifikazioa',       hint:'Sekzio bakoitzak bere plana'},
+  {id:'prest',    name:'Prestaketa',          hint:'Sekzioen lana'},
   {id:'probak',   name:'Probak eta integrazioa', hint:'Lerro osoa eta sistema digitala egiaztatu'},
   {id:'azken',    name:'Azken bilera',        hint:'Emaitzak aztertu, hobetzekoa erabaki'},
   {id:'entregatua', name:'Entregatuta',       hint:'Produktua entregatu da'}
 ];
 const MEETINGS = [
-  {k:'hasiera', stage:'bilera', n:'Hasierako bilera', h:'Eskaera aztertu, eginbeharrak banatu, epeak eta Gantt-a adostu'},
+  {k:'hasiera', stage:'bilera', n:'Hasierako bilera', h:'Eskaera aztertu, eginbeharrak banatu eta epeak adostu'},
   {k:'probak',  stage:'probak', n:'Probak eta integrazioa', h:'Lerro osoa eta sistema digitala egiaztatu'},
   {k:'azken',   stage:'azken',  n:'Azken bilera', h:'Emaitzak aztertu, zer hobetu erabaki eta dokumentazioa eguneratu'}
 ];
 const DEPTS = {
-  k:{name:'Kimika', short:'Kimika', cls:'k', tasks:[
+  k:{name:'Ekoizpena', short:'Ekoizpena', cls:'k', tasks:[
     {id:'k1',t:'Formulazioa',d:'saponifikazio-balioa eta superfat-a'},{id:'k2',t:'Lehengaiak',d:'ura, sosa likidoa eta olioa'},{id:'k3',t:'Saponifikazioa',d:'nahastea eta pH-a egiaztatu'},{id:'k5',t:'Kurutzea',d:'4-6 aste apaletan, moldetik atera ondoren'},{id:'k4',t:'Eskaera prestatu',d:'biltegitik kopuruak hartu, paperean bildu eta bidali (eskuz)'}]},
-  e:{name:'Elektronika', short:'Elektronika', cls:'e', tasks:[
-    {id:'e1',t:'Diseinua',d:'eskema elektrikoa, PLC-a eta pantaila'},{id:'e2',t:'Kableatua eta sentsoreak',d:'maila, tenperatura, balbulak eta larrialdi-geldiketa'},{id:'e3',t:'Kontrola eta jarraipena',d:'PLC-a, pantaila, motorrak eta segurtasuna'},{id:'e4',t:'Mantentze-lanak',d:'sentsoreak, balbulak eta segurtasuna berrikusi'}]},
-  m:{name:'Mekatronika', short:'Mekatronika', cls:'m', tasks:[
-    {id:'m1',t:'Diseinua',d:'egitura mekanikoa, euskarria, hodiak eta moldeak'},{id:'m2',t:'Muntaia',d:'tankeak, hodiak, erreaktorea eta dispentsazio-burua'},{id:'m3',t:'Dispentsazioa',d:'xaboi-pasta moldeetan'},{id:'m4',t:'Moldeen berrikuspena',d:'bilera: zer saltzen den gehiago eta moldeak aldatzea komeni den'}]},
-  d:{name:'Digitalizazio masterra', short:'Dig. masterra', cls:'d', tasks:[
+  e:{name:'Elektrikoa eta kontrola', short:'Elektrikoa', cls:'e', tasks:[
+    {id:'e1',t:'Diseinua',d:'eskema elektrikoa, PLC-a, pantaila eta layout-a'},{id:'e2',t:'Kableatua eta sentsoreak',d:'maila, tenperatura, balbulak eta larrialdi-geldiketa'},{id:'e3',t:'Kontrola eta jarraipena',d:'PLC-a, pantaila, motorrak eta segurtasuna'}]},
+  m:{name:'Mekanika eta mantentzea', short:'Mekanika', cls:'m', tasks:[
+    {id:'m1',t:'Diseinua',d:'moldeak'},{id:'m2',t:'Muntaia',d:'dispentsazio-burua'},{id:'m3',t:'Dispentsazioa',d:'xaboi-pasta moldeetan'},{id:'m4',t:'Mantentze-lanak',d:'moldeak, sentsoreak, balbulak eta segurtasuna berrikusi'}]},
+  d:{name:'Datuak eta IT', short:'Datuak eta IT', cls:'d', tasks:[
     {id:'d1',t:'Datuen diseinua',d:'dashboard-a eta QR trazabilitatea'},{id:'d2',t:'Konexioa',d:'sentsoreak eta dashboard-a'},{id:'d3',t:'Erregistroa',d:'lotea eta datuak denbora errealean'},{id:'d4',t:'Etiketatzea',d:'QR lote bakoitzeko formulazioa eta data'}]},
-  z:{name:'Enpresen digitalizazioa (ziklo guztiak eta Digitalizazio masterra, arduradun)', short:'Enpresa dig.', cls:'z', tasks:[
-    {id:'z1',t:'Web-a eta erosketak',d:'web-a sortu eta Sheet-ekin lotu, erosketen kontrola'},{id:'z2',t:'Stock-kontrola eta salmenta',d:'stock-a, eskaerak eta abisuak (AA-ren laguntzaz)'},{id:'z3',t:'Departamentuen koordinazioa',d:'bilerak, epeak eta dokumentazioa'}]}
+  z:{name:'Enpresen digitalizazioa (sekzio guztiak, Datuak eta IT arduradun)', short:'Enpresa dig.', cls:'z', tasks:[
+    {id:'z1',t:'Web-a eta erosketak',d:'web-a sortu eta Sheet-ekin lotu, erosketen kontrola'},{id:'z2',t:'Stock-kontrola eta salmenta',d:'stock-a, eskaerak eta abisuak (AA-ren laguntzaz)'},{id:'z3',t:'Sekzioen koordinazioa',d:'bilerak, epeak eta dokumentazioa'}]}
 };
 const ALL_TASKS = Object.values(DEPTS).flatMap(d=>d.tasks.map(t=>t.id));
 
@@ -434,13 +440,13 @@ const demo = [];
 function seedDemo(){
   const t=(...ids)=>Object.fromEntries(ids.map(i=>[i,true]));
   const mk=(n,o)=>demo.push({id:'ESK-'+String(n).padStart(3,'0'),createdAt:new Date().toISOString(),notes:'',meeting:{},decisions:[],tasks:{},demo:true,...o});
-  mk(1,{contact:'amaia@adibidea.eus',source:'web',name:'Amaia',group:'Kimika, 1. kurtsoa',product:'solidoa',size:'ertaina',qty:60,due:addDays(34),status:'jaso'});
-  mk(2,{contact:'600 000 000',source:'web',name:'Jon',group:'Digitalizazioa',product:'hautsa',size:'poltsa',qty:40,due:addDays(38),status:'bilera',meeting:{when:addDays(2)+'T10:00',notes:'Bideragarritasuna aztertu eta epeak adostu.'}});
-  mk(3,{name:'Leire',group:'Mekatronika, 2. kurtsoa',product:'solidoa',size:'handia',qty:24,due:addDays(30),status:'plan',tasks:t('k1','m1'),decisions:[{who:'Leire',text:'Molde handiak lehenengo egitea erabaki dugu.',at:addDays(0)}]});
-  mk(4,{name:'Mikel',group:'Elektronika',product:'solidoa',size:'txikia',qty:100,due:addDays(26),status:'prest',tasks:t('k1','k2','m1','m2','e1','d1'),meeting:{when:addDays(-5)+'T09:30',notes:'Lanak banatuta: Kimikak formulazioa, Mekatronikak moldeak, Elektronikak PLC eskema.'}});
-  mk(5,{name:'Ane',group:'Kimika, 2. kurtsoa',product:'solidoa',size:'ertaina',qty:50,due:addDays(-2),status:'probak',tasks:t('k1','k2','k3','m1','m2','m3','e1','e2','e3','d1','d2','d3','z1'),meeting:{when:addDays(-20)+'T10:00',notes:'Epeak eta ardurak adostuta.',probak:{when:addDays(1)+'T11:00',notes:''}}});
-  mk(7,{name:'Stock berritzea',contact:'',source:'stock',group:'Kimika',product:'solidoa',size:'handia',qty:40,due:addDays(90),status:'prest',tasks:t('k1')});
-  mk(6,{name:'Unai',group:'Mekatronika, 1. kurtsoa',product:'hautsa',size:'poltsa',qty:20,due:addDays(-9),status:'entregatua',tasks:Object.fromEntries(ALL_TASKS.map(i=>[i,true]))});
+  mk(1,{contact:'amaia@adibidea.eus',source:'web',name:'Amaia',group:'1. kurtsoa',product:'solidoa',size:'ertaina',qty:60,due:addDays(34),status:'jaso'});
+  mk(2,{contact:'600 000 000',source:'web',name:'Jon',group:'Kanpoko bezeroa',product:'hautsa',size:'poltsa',qty:40,due:addDays(38),status:'bilera',meeting:{when:addDays(2)+'T10:00',notes:'Bideragarritasuna aztertu eta epeak adostu.'}});
+  mk(3,{name:'Leire',group:'2. kurtsoa',product:'solidoa',size:'handia',qty:24,due:addDays(30),status:'plan',tasks:t('k1','m1'),decisions:[{who:'Leire',text:'Molde handiak lehenengo egitea erabaki dugu.',at:addDays(0)}]});
+  mk(4,{name:'Mikel',group:'Ikastetxeko langilea',product:'solidoa',size:'txikia',qty:100,due:addDays(26),status:'prest',tasks:t('k1','k2','m1','m2','e1','d1'),meeting:{when:addDays(-5)+'T09:30',notes:'Lanak banatuta: Ekoizpenak formulazioa, Mekanikak moldeak, Elektrikoak PLC eskema.'}});
+  mk(5,{name:'Ane',group:'2. kurtsoa',product:'solidoa',size:'ertaina',qty:50,due:addDays(-2),status:'probak',tasks:t('k1','k2','k3','m1','m2','m3','e1','e2','e3','d1','d2','d3','z1'),meeting:{when:addDays(-20)+'T10:00',notes:'Epeak eta ardurak adostuta.',probak:{when:addDays(1)+'T11:00',notes:''}}});
+  mk(7,{name:'Stock berritzea',contact:'',source:'stock',group:'Ekoizpena',product:'solidoa',size:'handia',qty:40,due:addDays(90),status:'prest',tasks:t('k1')});
+  mk(6,{name:'Unai',group:'1. kurtsoa',product:'hautsa',size:'poltsa',qty:20,due:addDays(-9),status:'entregatua',tasks:Object.fromEntries(ALL_TASKS.map(i=>[i,true]))});
 }
 const demoStock=[
   {product:'solidoa',size:'txikia',stock:80,min:30,refill:100},{product:'solidoa',size:'ertaina',stock:60,min:25,refill:80},
@@ -586,7 +592,7 @@ function openOrder(id){
    +(o.notes?'<p><b>Oharrak:</b> '+esc(o.notes)+'</p>':'')
    +'<div class="actions"><button class="btn ghost sm" id="prevS" '+(i===0?'disabled':'')+'>&lsaquo; Aurreko fasea</button><button class="btn sm" id="nextS" '+(i===STAGES.length-1?'disabled':'')+'>Hurrengo fasea &rsaquo;</button><button class="btn danger sm" id="redo" '+(i===0?'disabled':'')+'>Ez da bideragarria: eskaera doitu</button><span class="saved" id="savedState" aria-live="polite"></span></div></div>'
    +'<div class="sec"><h3><span class="sn">2</span> Bilerak</h3><div class="mts">'+meets+'</div></div>'
-   +'<div class="sec"><h3><span class="sn">3</span> Lanak departamentuka</h3><div class="dgs">'+depts+'</div></div>'
+   +'<div class="sec"><h3><span class="sn">3</span> Lanak (sekzio guztiak)</h3><div class="dgs">'+depts+'</div></div>'
    +'<div class="sec"><h3><span class="sn">4</span> Materialen aurreikuspena</h3><table><thead><tr><th>Materiala</th><th>Kantitatea</th></tr></thead><tbody>'+mat+'</tbody></table><p class="muted" style="font-size:.85rem">Gutxi gorabehera '+m.batches+' lote ('+CONFIG.BATCH_PASTA_KG+' L). Hasierako ratioak dira, Kimikak berretsi behar ditu.</p></div>'
    +'<div class="sec"><h3><span class="sn">5</span> Erabakiak</h3><ul class="log" id="decLog">'+dec+'</ul><div class="row"><div><label for="dWho">Nork</label><input id="dWho" type="text"></div><div style="grid-column:span 2"><label for="dText">Erabakia</label><input id="dText" type="text"></div></div><div><button class="btn ghost sm" id="addDec">Gehitu erabakia</button></div></div>';
   $('closeDlg').onclick=()=>$('dlg').close();
